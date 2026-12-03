@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sal & Brasa — Restaurante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="js/script.js" defer></script>
+<link rel="stylesheet" href="css/Restaurante.css" type="text/css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="Sal & Brasa — início">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#0f3d3e"/>
+        <path d="M24 8c2 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 3 4-1-4-1-8 1-11z" fill="#e8a915"/>
+        <path d="M12 35h24" stroke="#f2f5f3" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M15 40h18" stroke="#f2f5f3" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      Sal &amp; Brasa
+    </a>
+    <ul class="links" id="links">
+      <li><a href="#inicio" data-link>Início</a></li>
+      <li><a href="#cardapio" data-link>Cardápio</a></li>
+      <li><a href="#sobre" data-link>Sobre</a></li>
+      <li><a href="#reservas" data-link>Reservas</a></li>
+      <li><a href="#contato" data-link>Contato</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="openCart" aria-label="Abrir pedido">🛒 <span class="badge" id="count">0</span></button>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- INÍCIO -->
+<section class="view" id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Fogo lento, sabor de verdade.</h1>
+      <p>Carnes na brasa, peixes frescos e massas feitas na casa, no coração de São Paulo.</p>
+      <div class="row">
+        <a class="btn" href="#reservas">Reservar mesa</a>
+        <a class="btn ghost" href="#cardapio">Ver cardápio</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><h3>Almoço e jantar</h3><p>Ter a dom, 12h às 23h</p></div>
+      <div class="fact"><h3>Ingredientes locais</h3><p>Produtores a menos de 200 km</p></div>
+      <div class="fact"><h3>Salão e varanda</h3><p>Ambientes para até 80 pessoas</p></div>
+    </div>
+    <div class="gallery pad">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=70" alt="Prato finalizado pelo chef" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&q=70" alt="Salão do restaurante" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=70" alt="Mesas postas para o jantar" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- CARDÁPIO -->
+<section class="view" id="cardapio">
+  <div class="wrap pad">
+    <h2 class="title">Cardápio</h2>
+    <p class="lead">Escolha seus pratos e monte o pedido. Você pode finalizar para retirada ou levar na reserva.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Categorias"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="view" id="sobre">
+  <div class="wrap pad">
+    <div class="split">
+      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=900&q=70" alt="Chef preparando um prato" loading="lazy">
+      <div>
+        <h2 class="title">Nossa história</h2>
+        <p>A Sal &amp; Brasa nasceu em 2012 da vontade de cozinhar do jeito que a família do chef Marcos Lima sempre cozinhou: com fogo de lenha, tempo e poucos ingredientes bem escolhidos.</p>
+        <p>Hoje a cozinha trabalha com pequenos produtores, pesca sustentável e um cardápio que muda a cada estação.</p>
+        <p><strong>+12 anos</strong> de casa cheia, <strong>40 produtores</strong> parceiros e uma adega com mais de 200 rótulos.</p>
+        <a class="btn" href="#reservas">Venha conhecer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVAS -->
+<section class="view" id="reservas">
+  <div class="wrap pad">
+    <h2 class="title">Reserve sua mesa</h2>
+    <p class="lead">Confirmamos por e-mail em até 2 horas. Grupos acima de 10 pessoas: fale com a gente pelo telefone.</p>
+    <div class="panel">
+      <form id="resForm" novalidate>
+        <div class="f"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required><span class="msg"></span></div>
+        <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required><span class="msg"></span></div>
+        <div class="f"><label for="data">Data</label><input id="data" name="data" type="date" required><span class="msg"></span></div>
+        <div class="f"><label for="hora">Horário</label>
+          <select id="hora" name="hora" required><option value="">Escolha</option>
+            <option>12:00</option><option>13:30</option><option>19:00</option><option>20:30</option><option>22:00</option></select><span class="msg"></span></div>
+        <div class="f"><label for="pessoas">Pessoas</label><input id="pessoas" name="pessoas" type="number" min="1" max="10" value="2" required><span class="msg"></span></div>
+        <div class="f"><label for="obs">Observações</label><input id="obs" name="obs" placeholder="Aniversário, alergias..."></div>
+        <div class="f full"><button class="btn" type="submit">Confirmar reserva</button></div>
+      </form>
+      <div class="ok" id="resOk" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="view" id="contato">
+  <div class="wrap pad">
+    <h2 class="title">Fale com a gente</h2>
+    <p class="lead">Dúvidas, eventos ou elogios: respondemos no mesmo dia.</p>
+    <div class="contact">
+      <div class="panel">
+        <ul>
+          <li><strong>Endereço</strong>Rua das Palmeiras, 250, Pinheiros, São Paulo</li>
+          <li><strong>Telefone</strong><a href="tel:+551130000000">(11) 3000-0000</a></li>
+          <li><strong>E-mail</strong><a href="mailto:contato@salebrasa.com.br">contato@salebrasa.com.br</a></li>
+          <li><strong>Horário</strong>Ter a dom, 12h às 23h</li>
+        </ul>
+        <iframe class="map" title="Mapa" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-46.70%2C-23.575%2C-46.68%2C-23.555&layer=mapnik"></iframe>
+      </div>
+      <div class="panel">
+        <form id="ctForm" novalidate style="grid-template-columns:1fr">
+          <div class="f"><label for="cn">Nome</label><input id="cn" required><span class="msg"></span></div>
+          <div class="f"><label for="ce">E-mail</label><input id="ce" type="email" required><span class="msg"></span></div>
+          <div class="f"><label for="cm">Mensagem</label><textarea id="cm" rows="5" required></textarea><span class="msg"></span></div>
+          <button class="btn" type="submit">Enviar mensagem</button>
+        </form>
+        <div class="ok" id="ctOk" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">© <span id="year"></span> Sal &amp; Brasa. Projeto de portfólio, sem fins comerciais.</footer>
+
+<!-- CARRINHO -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Seu pedido" aria-hidden="true">
+  <header><h2>Seu pedido</h2><button class="cart-btn" id="closeCart" aria-label="Fechar">✕</button></header>
+  <div class="items" id="items"></div>
+  <footer>
+    <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <button class="btn" id="checkout" style="width:100%">Finalizar pedido</button>
+  </footer>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+</body>
+</html>
